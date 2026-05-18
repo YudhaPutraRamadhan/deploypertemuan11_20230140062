@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; }
+        .card { background-color: #ffffff; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px; text-align: center; }
+        h1 { margin-bottom: 25px; font-size: 24px; color: #1a1a1a; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input { padding: 12px 15px; border: 1px solid #ccd0d5; border-radius: 6px; font-size: 15px; transition: border-color 0.3s; }
+        input:focus { border-color: #0866ff; outline: none; }
+        button { padding: 12px; background-color: #0866ff; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; margin-top: 10px; }
+        button:hover { background-color: #0054d1; }
+        .footer-text { margin-top: 20px; font-size: 14px; color: #606770; }
+        a { color: #0866ff; text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Silakan Login</h1>
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="footer-text">
+        <p>Belum punya akun? <a th:href="@{/register}">Register disini</a></p>
+    </div>
+</div>
+</body>
+</html>
