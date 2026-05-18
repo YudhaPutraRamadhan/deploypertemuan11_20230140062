@@ -28,7 +28,7 @@ public class SecurityConfig {
 
             User user = userRepository.findByUsername(username).
                     orElseThrow(() -> new UsernameNotFoundException("User tidak ditemukan"));
-            return User
+            return org.springframework.security.core.userdetails.User
                     .withUsername(user.getUsername())
                     .password(user.getPassword())
                     .authorities("USER")
